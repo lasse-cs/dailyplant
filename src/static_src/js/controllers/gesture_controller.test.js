@@ -30,9 +30,9 @@ beforeEach(async () => {
     document.body.innerHTML = `
         <div id="outside">Space outside the swipe area</div>
         <div class="fact-swipe-area" data-controller="gesture fact-navigation"
-            data-action="pointerdown->gesture#start pointermove->gesture#move pointerup->gesture#finish pointercancel->gesture#cancel lostpointercapture->gesture#cancel blur@window->gesture#cancel gesture:swipe-left->fact-navigation#older gesture:swipe-right->fact-navigation#newer">
+            data-action="pageswap@window->fact-navigation#turn pointerdown->gesture#start pointermove->gesture#move pointerup->gesture#finish pointercancel->gesture#cancel lostpointercapture->gesture#cancel blur@window->gesture#cancel gesture:swipe-left->fact-navigation#older gesture:swipe-right->fact-navigation#newer">
         <div id="padding">Padding outside the card</div>
-        <article>
+        <article class="fact__card">
             <p>Fact content</p>
             <a href="/newer/" data-fact-navigation-target="newer">Newer</a>
             <a href="/older/" data-fact-navigation-target="older">Older</a>
@@ -250,4 +250,40 @@ test("disconnect removes the viewport listener and restores native touch handlin
     expect(removeListener).toHaveBeenCalledWith("resize", expect.any(Function));
     expect(area.hasAttribute("data-swipe-enabled")).toBe(false);
     expect(area.releasePointerCapture).toHaveBeenCalledWith(1);
+});
+
+function swapTo(path, navigationType = "push") {
+    const viewTransition = {
+        finished: Promise.resolve(),
+        skipTransition: vi.fn(),
+    };
+    window.dispatchEvent(
+        Object.assign(new Event("pageswap"), {
+            viewTransition,
+            activation: {
+                entry: { url: new URL(path, document.baseURI).href },
+                navigationType,
+            },
+        }),
+    );
+    return viewTransition;
+}
+
+test.each(["older", "newer"])(
+    "marks the %s sheet only during capture",
+    async (direction) => {
+        const transition = swapTo(`/${direction}/`);
+        expect(transition.skipTransition).not.toHaveBeenCalled();
+        expect(area.dataset.turn).toBe(direction);
+        await transition.finished;
+        expect(area.dataset.turn).toBeUndefined();
+    },
+);
+
+test("skips unrelated links, history restores and deeply scrolled cards", () => {
+    expect(swapTo("/archive/").skipTransition).toHaveBeenCalledOnce();
+    expect(swapTo("/older/", "traverse").skipTransition).toHaveBeenCalledOnce();
+    card.getBoundingClientRect = () => ({ top: -200 });
+    expect(swapTo("/newer/").skipTransition).toHaveBeenCalledOnce();
+    expect(area.dataset.turn).toBeUndefined();
 });

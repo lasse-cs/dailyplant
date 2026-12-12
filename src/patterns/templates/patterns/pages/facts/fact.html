@@ -1,13 +1,17 @@
 {% extends "patterns/base.html" %}
 
-{% load wagtailcore_tags %}
+{% load static wagtailcore_tags %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'facts/css/turn.css' %}">
+{% endblock extra_css %}
 
 {% block page_content %}
     <main id="main" class="page-stack" tabindex="-1">
         <div class="centered-card">
             <div class="fact-swipe-area"
                  data-controller="gesture fact-navigation"
-                 data-action="pointerdown->gesture#start pointermove->gesture#move pointerup->gesture#finish pointercancel->gesture#cancel lostpointercapture->gesture#cancel blur@window->gesture#cancel gesture:swipe-left->fact-navigation#older gesture:swipe-right->fact-navigation#newer">
+                 data-action="pageswap@window->fact-navigation#turn pointerdown->gesture#start pointermove->gesture#move pointerup->gesture#finish pointercancel->gesture#cancel lostpointercapture->gesture#cancel blur@window->gesture#cancel gesture:swipe-left->fact-navigation#older gesture:swipe-right->fact-navigation#newer">
                 <div class="card__stack">
                     {% include "patterns/components/facts/card.html" with fact=page index_page=page.get_parent.specific include_footer=True %}
                 </div>

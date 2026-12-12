@@ -69,6 +69,9 @@ def test_user_can_browse_latest_and_older_facts(
         live=False,
     )
 
+    # Playwright disables Chromium's RenderDocument feature, which can stall a
+    # cross-document view transition before the next link becomes clickable.
+    page.emulate_media(reduced_motion="reduce")
     page.goto(home_page.full_url)
 
     latest_fact_link = page.get_by_role("link", name=latest_fact.title, exact=True)

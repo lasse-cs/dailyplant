@@ -1,0 +1,103 @@
+/* Loaded only on the home and individual fact pages. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    /* Only the decorative stack interpolates between the two heights.
+       Separate snapshots keep each article at its natural text size. */
+    .fact-swipe-area .card__stack {
+        view-transition-name: fact-paper;
+    }
+
+    .fact-swipe-area .fact__card {
+        view-transition-name: fact-in;
+    }
+
+    .fact-swipe-area[data-turn="older"] .fact__card {
+        view-transition-name: fact-older;
+    }
+
+    .fact-swipe-area[data-turn="newer"] .fact__card {
+        view-transition-name: fact-newer;
+    }
+
+    ::view-transition-group(root) {
+        z-index: 0;
+    }
+
+    ::view-transition-group(fact-paper) {
+        z-index: 1;
+        animation-duration: 480ms;
+        animation-timing-function: cubic-bezier(0.22, 0.7, 0.25, 1);
+    }
+
+    ::view-transition-group(fact-in) {
+        z-index: 2;
+    }
+
+    ::view-transition-group(fact-older),
+    ::view-transition-group(fact-newer) {
+        z-index: 3;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-old(fact-paper) {
+        animation: none;
+        opacity: 0;
+    }
+
+    ::view-transition-new(root),
+    ::view-transition-new(fact-paper) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(fact-paper) {
+        height: 100%;
+        object-fit: fill;
+    }
+
+    ::view-transition-old(fact-older),
+    ::view-transition-old(fact-newer) {
+        --direction: -1;
+        animation: fact-slide 420ms cubic-bezier(0.35, 0, 0.2, 1) both;
+    }
+
+    ::view-transition-old(fact-newer) {
+        --direction: 1;
+    }
+
+    ::view-transition-new(fact-in) {
+        animation: fact-settle 480ms cubic-bezier(0.22, 0.7, 0.25, 1) both;
+    }
+
+    @keyframes fact-slide {
+        from {
+            transform: none;
+            opacity: 1;
+        }
+
+        28% {
+            opacity: 1;
+        }
+
+        to {
+            transform: translate(calc(32% * var(--direction)), -10px)
+                rotate(calc(5deg * var(--direction)));
+            opacity: 0;
+        }
+    }
+
+    @keyframes fact-settle {
+        from {
+            transform: translateY(5px) rotate(-1deg);
+            opacity: 0.84;
+        }
+
+        to {
+            transform: none;
+            opacity: 1;
+        }
+    }
+}
