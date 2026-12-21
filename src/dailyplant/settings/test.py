@@ -11,7 +11,7 @@ SECRET_KEY = "django-insecure-aa&4vd$(h1t&-*y1t@i6_h$$!-1t!#@yj@-ufi2+ft8)hg)l=b
 # SECURITY WARNING: define the correct hosts in production!
 ALLOWED_HOSTS = ["*"]
 
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
 
 # Disable caching so cached views don't leak responses between tests.
 CACHES = {
