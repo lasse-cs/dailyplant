@@ -5,7 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "django>=6.0,<6.1",
+    "django>=6.1.4,<6.2",
     "django-sesame>=3.2.3",
     "django-vite-tags",
     "wagtail-umami-analytics",
@@ -40,7 +40,7 @@ exclude-newer = "P2D"
 exclude-newer-package = { django = false, wagtail = false, virtualenv = false }
 
 [tool.uv.sources]
-django-vite-tags = { git = "https://github.com/lasse-cs/django-vite-tags.git", rev = "a69aabf0c10a45bcaa0e6f9cc2f44b4d1d7548fa" }
+django-vite-tags = { git = "https://github.com/lasse-cs/django-vite-tags.git", rev = "bdd133d732e6e1d9a7e53b92b6096fb1b45c63ff" }
 wagtail-umami-analytics = { git = "https://github.com/lasse-cs/wagtail-umami-analytics.git", rev = "b3f39616d9ec2a120f5ab33cbac979244e13da60" }
 
 
