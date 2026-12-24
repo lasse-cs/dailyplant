@@ -41,7 +41,8 @@
                 </div>
             {% endif %}
         </header>
-        <div class="archive-grid" id="article__archive" tabindex="-1">
+        <div class="archive-grid" id="article__archive" tabindex="-1"
+             data-controller="swap-focus" data-action="htmx:beforeSwap->swap-focus#beforeSwap:self htmx:afterSwap->swap-focus#afterSwap:self">
             {% for article in articles %}
                 {% include "patterns/components/articles/card.html" with index_page=page %}
             {% empty %}
